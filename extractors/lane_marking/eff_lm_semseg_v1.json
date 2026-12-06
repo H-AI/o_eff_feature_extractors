@@ -1,0 +1,105 @@
+{
+  "decode_head": {
+    "color_head_fpn_dim": 64,
+    "cross_stratum_gate_proj_ch": 32,
+    "gate_dims": [
+      128,
+      160,
+      256,
+      256
+    ],
+    "head_in_dims": [
+      128,
+      160,
+      256,
+      256
+    ],
+    "num_classes": 5,
+    "num_color_classes": 3,
+    "num_point_classes": 3,
+    "num_strata": 5,
+    "type": "EffStackFusionSemSegColorV1",
+    "use_cross_stratum_gate": true,
+    "use_img_skip": true,
+    "use_z_range_gate": true
+  },
+  "family": "eff_lane_semseg_color",
+  "image_encoder": {
+    "embed_dims": [
+      128,
+      256,
+      512,
+      1024
+    ],
+    "depths": [
+      2,
+      2,
+      18,
+      2
+    ],
+    "type": "hyswin_b"
+  },
+  "metadata": {
+    "deployment_data_path": "eff_lm_data",
+    "deployment_input_size": 1280,
+    "deployment_val_list": "eff_lm.txt",
+    "deployment_val_list_full_path": "eff_lm.txt",
+    "geometry_class_names": [
+      "background",
+      "dash_lane_boundary",
+      "solid_lane_boundary",
+      "in-group_dash_lane_boundary",
+      "in-group_solid_lane_boundary"
+    ]
+  },
+  "name": "eff_lm_v1_stratum_e04_s5",
+  "preprocess": {
+    "expects_rgb": true,
+    "input_size": [
+      1280,
+      1280
+    ],
+    "mean": [
+      123.675,
+      116.28,
+      103.53
+    ],
+    "std": [
+      58.395,
+      57.12,
+      57.375
+    ]
+  },
+  "vpd_encoder": {
+    "backbone_ch": [
+      128,
+      160,
+      192
+    ],
+    "base_stride": 4,
+    "img_hw": [
+      1280,
+      1280
+    ],
+    "num_point_classes": 3,
+    "num_strata": 5,
+    "proj_ch": 64,
+    "stratum_centers": [
+      -5.0,
+      2.0,
+      8.0,
+      15.0,
+      23.0
+    ],
+    "stratum_widths": [
+      3.0,
+      4.0,
+      5.0,
+      5.0,
+      7.0
+    ],
+    "type": "BEVHeightStratumEncoder",
+    "z_dz_max": 30.0,
+    "z_ref_percentile": 10.0
+  }
+}

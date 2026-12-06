@@ -1,0 +1,31 @@
+services:
+  eff-app-prod:
+    build:
+      context: .
+      dockerfile: containers/Dockerfile
+    image: eff:deploy
+    container_name: eff-docker
+    privileged: true
+    ipc: host
+    network_mode: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # volumes:
+    #   - /tmp/local_cache/images:/app/local_cache/images
+    environment:
+      - PYTHONUNBUFFERED=1
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - AWS_DEFAULT_REGION=us-east-1
+      - AWS_EC2_METADATA_DISABLED=true
+      - EFF_ENV=prod
+      - FEATURE_MODE=lm
+    stdin_open: true
+    tty: true
+    restart: "no"
+    profiles: ["prod"]

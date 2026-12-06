@@ -1,0 +1,8 @@
+__pycache__/
+local/
+.DS_Store
+output/
+temp_data/
+logs/
+legacy/
+.env

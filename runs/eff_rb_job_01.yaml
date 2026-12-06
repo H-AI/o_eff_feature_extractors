@@ -1,0 +1,46 @@
+feature_name: eff_road_boundary
+data:
+  aws:
+    aws_region: us-east-1
+    aws_accountID: "458404121905"
+    input_queue_name: eff-test-queue
+    output_topic_name: eff-test-topic
+    aws_s3_bucket: eff-data
+    aws_s3_prefix: stagging/campaigns/1719/
+    aws_s3_pred_prefix: stagging/campaigns/1719/extractions/
+  base_input_image_size: 1280
+  tile_expand_width: 64  # single side width for tile image expanding
+  local_input_dir: /app/local_cache
+  local_output_dir: /app/test_out
+  keep_local_copy: false
+  input_data_suffix:
+    ois: .png
+    vpd_pc: _vpd.jpg
+    vpd_ft: _bmw.jpg
+    map_ft: _map.jpg
+  queue_wait_time: -1
+  max_hold_cycle: 5  # max wait cycles for new messages, default is 10, if <0, hold endlessly.
+  ois_max_retries: 2
+  ois_wait_seconds: 5  # seconds
+  vpd_pc_max_retries: 2
+  vpd_pc_wait_seconds: 5  # seconds
+  data_load_workers: 2  # number of workers to load data in parallel
+  dataloader_name: eff_road_boundary
+extractor:
+  device: "cuda:0"
+  remote_model_info:
+    s3_object_key: models/rb/eff_rbrs_semseg_model_g4.pt
+    local_temp_path: temp_data/eff_rbrs_semseg_model_g4.pt
+  viz_suffix: "_rb_viz.jpg"
+  input_demo_suffix: "_input_demo.png"
+  surface_segmap_suffix: "_rb_surface_segmap.png"
+  boundary_segmap_suffix: "_rb_boundary_segmap.png"
+  execution_summary_suffix: "_rb_summary.json"
+  feature_suffix: "_rb.geojson"
+  feature_class: "road_boundary"
+  extractor_name: "EFF Road Boundary"
+  dependencies: []
+executor:
+  max_no_data_count: -1  # max no data messages before stopping, endless if -1
+  debug: false
+  verbose: false

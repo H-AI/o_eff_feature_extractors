@@ -1,0 +1,24 @@
+{
+    "runId": "5a1f0cd2-1567-46b5-bbcf-633226ad38e0_92232_20260807040137",
+    "tileId": "55797_36327",
+    "featureFileOutputPath": "here-walle-sfes-extractor-output-stg",
+    "featureVizOutputPath": "here-walle-sfes-extractor-output-stg",
+    "featureType": "gcp",
+    "featureSubType": [
+        "road_boundary",
+        "lane_marking"
+    ],
+    "skipped": false,
+    "tileBoundingBox": [
+        48.279537342260056,
+        11.563796997070312,
+        48.2818220936809,
+        11.567230224609375
+    ],
+    "imageUrl": "https://ois-es.had.in.somewhere.com/api/rest/v1/wms/getMap/bbox/11.563796997070312,48.279537342260056,11.567230224609375,48.2818220936809/width/1280/height/1280/format/jpeg?imageryType=VEXCEL&resolutionType=LOW&apikey=F3jU64NIUIbwkGPDfGphprDZgOhwGo57Ze_8HoKH5bM&smApiKey=17c80983-eb58-4093-b1d1-e820deaa9e31&oisUser=SFES",
+    "roadBoundaryFilter": "DISABLED",
+    "featureSubtypesFound": [],
+    "errors": [],
+    "extractorStatus": "SUCCESS",
+    "roadboundaryFilterStatus": "DISABLED"
+}
